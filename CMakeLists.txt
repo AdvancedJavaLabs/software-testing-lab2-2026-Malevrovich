@@ -25,4 +25,22 @@ target_include_directories(${PROJECT_NAME}
 
 target_link_libraries(${PROJECT_NAME} userver::easy)
 
+# Add test target
+add_executable(${PROJECT_NAME}_unittest
+    "test/user_status_service_test.cpp"
+    "src/user_analytics_service.cpp"
+    "src/user_status_service.cpp"
+)
+
+target_include_directories(${PROJECT_NAME}_unittest
+    PRIVATE
+        "${PROJECT_SOURCE_DIR}/include"
+)
+
+target_link_libraries(${PROJECT_NAME}_unittest 
+    PRIVATE
+        userver::utest
+        gmock
+)
+
 userver_testsuite_add_simple(DUMP_CONFIG True)
