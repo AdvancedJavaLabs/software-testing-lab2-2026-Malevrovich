@@ -1,0 +1,467 @@
+{
+    "info": {
+        "name": "User Analytics API Tests",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Register",
+            "item": [
+                {
+                    "name": "Positive - Register user",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/register?userId=user1&userName=Alice",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "register"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                },
+                                {
+                                    "key": "userName",
+                                    "value": "Alice"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Missing userId",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/register?userName=Bob",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "register"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userName",
+                                    "value": "Bob"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Missing userName",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/register?userId=user2",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "register"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user2"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Record Session",
+            "item": [
+                {
+                    "name": "Positive - Record session",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/recordSession?userId=user1&loginTime=2025-01-15T10:00:00&logoutTime=2025-01-15T12:30:00",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "recordSession"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                },
+                                {
+                                    "key": "loginTime",
+                                    "value": "2025-01-15T10:00:00"
+                                },
+                                {
+                                    "key": "logoutTime",
+                                    "value": "2025-01-15T12:30:00"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Missing loginTime",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/recordSession?userId=user1&logoutTime=2025-01-15T12:30:00",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "recordSession"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                },
+                                {
+                                    "key": "logoutTime",
+                                    "value": "2025-01-15T12:30:00"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Invalid loginTime format",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/recordSession?userId=user1&loginTime=2025-01-15 10:00&logoutTime=2025-01-15T12:30:00",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "recordSession"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                },
+                                {
+                                    "key": "loginTime",
+                                    "value": "2025-01-15 10:00"
+                                },
+                                {
+                                    "key": "logoutTime",
+                                    "value": "2025-01-15T12:30:00"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - User not found",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/recordSession?userId=nonexistent&loginTime=2025-01-15T10:00:00&logoutTime=2025-01-15T12:30:00",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "recordSession"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "nonexistent"
+                                },
+                                {
+                                    "key": "loginTime",
+                                    "value": "2025-01-15T10:00:00"
+                                },
+                                {
+                                    "key": "logoutTime",
+                                    "value": "2025-01-15T12:30:00"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Total Activity",
+            "item": [
+                {
+                    "name": "Positive - Get total activity",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/totalActivity?userId=user1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "totalActivity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Missing userId",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/totalActivity",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "totalActivity"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - User not found",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/totalActivity?userId=nonexistent",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "totalActivity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "nonexistent"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Inactive Users",
+            "item": [
+                {
+                    "name": "Positive - Get inactive users",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/inactiveUsers?days=30",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "inactiveUsers"
+                            ],
+                            "query": [
+                                {
+                                    "key": "days",
+                                    "value": "30"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Missing days",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/inactiveUsers",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "inactiveUsers"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Invalid days (not a number)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/inactiveUsers?days=abc",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "inactiveUsers"
+                            ],
+                            "query": [
+                                {
+                                    "key": "days",
+                                    "value": "abc"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Monthly Activity",
+            "item": [
+                {
+                    "name": "Positive - Get monthly activity",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/monthlyActivity?userId=user1&month=2025-01",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "monthlyActivity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                },
+                                {
+                                    "key": "month",
+                                    "value": "2025-01"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Missing userId",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/monthlyActivity?month=2025-01",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "monthlyActivity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "month",
+                                    "value": "2025-01"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Missing month",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/monthlyActivity?userId=user1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "monthlyActivity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - Invalid month format",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/monthlyActivity?userId=user1&month=2025/01",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "monthlyActivity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "user1"
+                                },
+                                {
+                                    "key": "month",
+                                    "value": "2025/01"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Negative - User not found",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/monthlyActivity?userId=nonexistent&month=2025-01",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "monthlyActivity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "userId",
+                                    "value": "nonexistent"
+                                },
+                                {
+                                    "key": "month",
+                                    "value": "2025-01"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8080"
+        }
+    ]
+}
