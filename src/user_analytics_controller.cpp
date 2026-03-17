@@ -12,7 +12,7 @@
 
 #include <user_analytics_service.hpp>
 
-namespace user_analytics_detail {
+namespace {
 
 std::chrono::system_clock::time_point ParseIsoLocalDateTime(
     const std::string& value) {
@@ -49,7 +49,9 @@ UserAnalyticsService::YearMonth ParseYearMonth(const std::string& value) {
   return UserAnalyticsService::YearMonth{year, month};
 }
 
-}  // namespace user_analytics_detail
+}  // namespace
+
+using namespace std::string_literals;
 
 void UserAnalyticsController::RegisterRoutes(
     userver::easy::HttpWith<>& http, UserAnalyticsService& analytics_service) {
@@ -61,7 +63,7 @@ void UserAnalyticsController::RegisterRoutes(
     const auto user_name = req.GetArg("userName");
     if (user_id.empty() || user_name.empty()) {
       req.SetResponseStatus(HttpStatus::kBadRequest);
-      return "Missing parameters";
+      return "Missing parameters"s;
     }
     const bool success = analytics_service.RegisterUser(user_id, user_name);
     return std::string("User registered: ") + (success ? "true" : "false");
@@ -74,22 +76,20 @@ void UserAnalyticsController::RegisterRoutes(
 
     if (user_id.empty() || login_time_str.empty() || logout_time_str.empty()) {
       req.SetResponseStatus(HttpStatus::kBadRequest);
-      return "Missing parameters";
+      return "Missing parameters"s;
     }
 
     try {
-      const auto login_time =
-          user_analytics_detail::ParseIsoLocalDateTime(login_time_str);
-      const auto logout_time =
-          user_analytics_detail::ParseIsoLocalDateTime(logout_time_str);
+      const auto login_time = ParseIsoLocalDateTime(login_time_str);
+      const auto logout_time = ParseIsoLocalDateTime(logout_time_str);
 
       const bool success =
           analytics_service.RecordSession(user_id, login_time, logout_time);
       if (success) {
-        return "Session recorded";
+        return "Session recorded"s;
       }
       req.SetResponseStatus(HttpStatus::kNotFound);
-      return "User not found";
+      return "User not found"s;
     } catch (const std::exception& ex) {
       req.SetResponseStatus(HttpStatus::kBadRequest);
       return std::string("Invalid data: ") + ex.what();
@@ -100,7 +100,7 @@ void UserAnalyticsController::RegisterRoutes(
     const auto user_id = req.GetArg("userId");
     if (user_id.empty()) {
       req.SetResponseStatus(HttpStatus::kBadRequest);
-      return "Missing userId";
+      return "Missing userId"s;
     }
     const auto minutes = analytics_service.GetTotalActivityTimeMinutes(user_id);
     return "Total activity: " + std::to_string(minutes) + " minutes";
@@ -110,7 +110,7 @@ void UserAnalyticsController::RegisterRoutes(
     const auto days_str = req.GetArg("days");
     if (days_str.empty()) {
       req.SetResponseStatus(HttpStatus::kBadRequest);
-      return "Missing days parameter";
+      return "Missing days parameter"s;
     }
     try {
       const int days = std::stoi(days_str);
@@ -127,7 +127,7 @@ void UserAnalyticsController::RegisterRoutes(
       return userver::formats::json::ToString(json_val);
     } catch (const std::exception&) {
       req.SetResponseStatus(HttpStatus::kBadRequest);
-      return "Invalid number format for days";
+      return "Invalid number format for days"s;
     }
   });
 
@@ -136,10 +136,10 @@ void UserAnalyticsController::RegisterRoutes(
     const auto month_str = req.GetArg("month");
     if (user_id.empty() || month_str.empty()) {
       req.SetResponseStatus(HttpStatus::kBadRequest);
-      return "Missing parameters";
+      return "Missing parameters"s;
     }
     try {
-      const auto ym = user_analytics_detail::ParseYearMonth(month_str);
+      const auto ym = ParseYearMonth(month_str);
       const auto activity =
           analytics_service.GetMonthlyActivityMetric(user_id, ym);
 
@@ -157,8 +157,4 @@ void UserAnalyticsController::RegisterRoutes(
       return std::string("Invalid data: ") + ex.what();
     }
   });
-
-  // Java-контроллер не предоставляет эндпоинты для статуса пользователя
-  // и даты последней сессии, поэтому здесь мы их также не регистрируем,
-  // чтобы C++-реализация соответствовала Java.
 }
