@@ -10,8 +10,19 @@ if(NOT userver_FOUND)
     # Tries TRY_DIR first, falls back to downloading userver from GitHub using CPM.
     download_userver(TRY_DIR third_party/userver)
 endif()
- 
-add_executable(${PROJECT_NAME} "src/main.cpp")
+
+add_executable(${PROJECT_NAME}
+    "src/main.cpp"
+    "src/user_analytics_service.cpp"
+    "src/user_status_service.cpp"
+    "src/user_analytics_controller.cpp"
+)
+
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        "${PROJECT_SOURCE_DIR}/include"
+)
+
 target_link_libraries(${PROJECT_NAME} userver::easy)
- 
+
 userver_testsuite_add_simple(DUMP_CONFIG True)
